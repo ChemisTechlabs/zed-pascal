@@ -44,3 +44,11 @@ the CodeTools environment your installation needs under
 - `LAZARUSDIR` — Lazarus sources directory (e.g. `/usr/local/share/lazarus`).
 - `FPCTARGET` — target operating system (e.g. `linux`, `darwin`, `win32`).
 - `FPCTARGETCPU` — target CPU (e.g. `x86_64`, `aarch64`).
+
+## Notes
+
+- Dialects still being mapped. A list of supported Pascal dialects will be soon
+  available for documentation and roadmap purposes.
+- Tree Sitter available at [ChemisTechlabs/tree-sitter-pascal](https://github.com/ChemisTechlabs/tree-sitter-pascal)
+- `textobjects.scm` and `injections.scm` are adapted from
+  [tree-sitter-delphi13](https://github.com/Alexl-git/tree-sitter-delphi13) (MIT License).
