@@ -1,0 +1,56 @@
+# Tasks for the zed-pascal test fixtures. See README.md.
+
+set shell := ["bash", "-cu"]
+
+export BUILD_DIR := ".build"
+
+# compile every fixture
+default: build
+
+# compile all fixtures; outputs go to .build/
+@build:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    command -v fpc >/dev/null || { echo "error: fpc not on PATH (need FPC 3.2.2+)"; exit 1; }
+    mkdir -p "$BUILD_DIR"
+    fails=0
+    for f in program.pas statements.pas expressions.pas literals.pas \
+             sql-strings.pas library.lpr; do
+        if fpc -B -v0 -FE"$BUILD_DIR" -FU"$BUILD_DIR" "$f" >/dev/null 2>&1; then
+            echo "OK   $f"
+        else
+            echo "FAIL $f"
+            fails=$((fails + 1))
+        fi
+    done
+    for d in oop generics operators hints units preprocessor include; do
+        consumer=$(ls "$d"/*-demo.pas "$d"/*-consumer.pas "$d"/uses-*.pas 2>/dev/null | head -1 || true)
+        if [ -z "$consumer" ]; then
+            echo "FAIL $d (no consumer found)"
+            fails=$((fails + 1))
+            continue
+        fi
+        if fpc -B -v0 -FE"$BUILD_DIR" -FU"$BUILD_DIR" -Fu"$d" "$consumer" >/dev/null 2>&1; then
+            echo "OK   $consumer"
+        else
+            echo "FAIL $consumer"
+            fails=$((fails + 1))
+        fi
+    done
+    if fpc -B -v0 -FE"$BUILD_DIR" -FU"$BUILD_DIR" -Fuunits -Fuoop -Fuoperators -Fugenerics \
+        demo.lpr >/dev/null 2>&1; then
+        echo "OK   demo.lpr"
+    else
+        echo "FAIL demo.lpr"
+        fails=$((fails + 1))
+    fi
+    echo "build failures: $fails"
+    exit "$fails"
+
+# delete .build/ and any compiler artifacts left next to the sources
+@clean:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    rm -rf "$BUILD_DIR"
+    find . \( -name '*.o' -o -name '*.ppu' -o -name '*.rsj' \) -not -path './.build/*' -delete
+    echo "removed $BUILD_DIR/ and stray compiler artifacts"
