@@ -1,6 +1,6 @@
-# Pascal language
+# Pascal Zed Extension
 
-A Pascal Language extension for Zed Editor.
+Pascal Language extension for [Zed](https://zed.dev)
 
 | Feature                | Status                                                                     |
 | ---------------------- | -------------------------------------------------------------------------- |
