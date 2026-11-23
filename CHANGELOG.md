@@ -15,6 +15,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   extension), conservative matching so prose strings are left alone
 - `overrides.scm`: `string` and `comment` scopes, so the existing
   `not_in = ["string"]` auto-close rules in `config.toml` take effect
+## [0.2.0] - 2026-11-18
+
+### Added
+
+- Language server support via [pasls](https://github.com/ChemisTechlabs/pascal-language-server),
+  with prebuilt binaries downloaded automatically on first use (not available
+  for macOS Intel or Windows ARM64)
+- CI workflow running `cargo check --target wasm32-wasip2` on push/PR
+- Per-platform defaults for `pasls` environment (`PP`, `FPCDIR`, `LAZARUSDIR`,
+  `FPCTARGET`, `FPCTARGETCPU`) for macOS ARM/Intel, Linux, and Windows
+
+### Changed
+
+- Package edition updated to 2024
 
 ## [0.1.0] - 2026-02-05
 
@@ -31,6 +45,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [0.0.1] - 2025-10-08
 
 ### Added
+
 - Initial Pascal language extension for Zed Editor
 - Grammar highlighting implementation
 - Project structure and documentation
