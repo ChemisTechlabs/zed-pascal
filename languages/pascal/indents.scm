@@ -65,6 +65,24 @@
 (if then: (block)) @outdent
 (if then: (_)) @indent
 
+; Unleashed async/sync/defer blocks
+(asyncBlock body: (block)) @outdent
+(asyncBlock body: (_)) @indent
+(syncBlock body: (block)) @outdent
+(syncBlock body: (_)) @indent
+(defer body: (block)) @outdent
+(defer body: (_)) @indent
+
+; Lock/trylock statements
+(lock body: (block)) @outdent
+(lock body: (_)) @indent
+
+; Match statements indent all, else, outdent begin end block
+(match (kEnd) @end) @indent
+(matchCase body: (block)) @outdent
+(matchCase body: (_)) @indent
+(match (kElse) @start (kEnd) @end) @indent
+
 ; ifElse statement
 (ifElse then: (block)) @outdent
 (ifElse then: (_) ) @indent

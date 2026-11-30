@@ -136,6 +136,29 @@
   (kAs)
   (kIn)
   (kNil)
+  (kAsync)
+  (kAwait)
+  (kMatch)
+  (kOtherwise)
+  (kLock)
+  (kTrylock)
+  (kDefer)
+  (kLeave)
+  (kStep)
+  (kEmbed)
+  (kUnion)
+  (kSync)
+  (kParallel)
+  (kChunk)
+  (kZeroinit)
+  (kThreadstatic)
+  (kTstatic)
+  (kBitpacked)
+  (kBitsize)
+  (kBitalign)
+  (kAlign)
+  (kSize)
+  (kPad)
 ] @keyword
 
 ; Builtin constants
@@ -143,6 +166,9 @@
   (kTrue)
   (kFalse)
 ] @boolean
+
+; Wildcard pattern / discard argument (`_`)
+(kWildcard) @constant.builtin
 
 ; Punctuation - brackets
 [
@@ -173,6 +199,10 @@
   (kAssignSub)
   (kAssignMul)
   (kAssignDiv)
+  (kAssignDivInt)
+  (kAssignMod)
+  (kAssignShl)
+  (kAssignShr)
   (kEq)
   (kLt)
   (kLte)
@@ -189,6 +219,7 @@
 ; Literals
 (literalNumber) @number
 (literalString) @string
+(literalInterpolatedString) @string
 (literalChar) @string.special
 
 ; Comments

@@ -154,6 +154,24 @@
     (declVars
         (declVar) @name @item))
 
+; Static variable declarations - buckets (not allowed in the interface section)
+(program
+    (declStatics
+        [(kStatic) (kThreadstatic) (kTstatic)] @context) @item)
+
+(implementation
+    (declStatics
+        [(kStatic) (kThreadstatic) (kTstatic)] @context) @item)
+
+; Static variable declarations - identifiers
+(program
+    (declStatics
+        (declStaticVar) @name @item))
+
+(implementation
+    (declStatics
+        (declStaticVar) @name @item))
+
 ; Threadvar - buckets
 (program
     (declVars

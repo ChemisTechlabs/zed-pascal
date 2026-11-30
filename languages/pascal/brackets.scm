@@ -20,6 +20,10 @@
 ((kCase) @open (kElse) @close)
 ((kCase) @open (kEnd) @close)
 
+; Match statement blocks
+((kMatch) @open (kElse) @close)
+((kMatch) @open (kEnd) @close)
+
 ; Try/finally/except blocks (staged)
 ((kTry) @open (kFinally) @close)
 ((kFinally) @open (kEnd) @close)

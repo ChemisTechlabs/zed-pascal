@@ -24,6 +24,12 @@
 (declType name: (identifier) @local.definition)
 (declType name: (genericTpl entity: (identifier) @local.definition))
 
+; Unleashed static variable and out-variable definitions
+(staticDef name: (identifier) @local.definition)
+(declStaticVar name: (identifier) @local.definition)
+(outVarArg name: (identifier) @local.definition)
+(tupleNames (identifier) @local.definition)
+
 ; Procedure/function definitions
 (declProc name: (identifier) @local.definition)
 
