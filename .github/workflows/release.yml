@@ -10,7 +10,7 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Check CI passed for this commit
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -18,7 +18,7 @@ jobs:
           SHA="${GITHUB_SHA}"
           STATUS=$(gh api \
             "repos/${GITHUB_REPOSITORY}/commits/${SHA}/check-runs" \
-            --jq '[.check_runs[] | select(.app.slug == "github-actions" and .name == "CI / check")] | .[0].conclusion')
+            --jq '[.check_runs[] | select(.app.slug == "github-actions" and .name == "check")] | .[0].conclusion // empty')
           if [ "$STATUS" != "success" ]; then
             echo "CI has not passed for commit ${SHA} (conclusion: ${STATUS}). Aborting release."
             exit 1
