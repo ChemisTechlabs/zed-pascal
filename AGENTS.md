@@ -22,6 +22,10 @@ Development tasks are defined in the `justfile` ([just](https://just.systems)). 
 
 CI (`.github/workflows/ci.yml`) runs `cargo check --target wasm32-wasip2` on stable Rust with the wasm32-wasip2 target. `just check` reproduces it locally.
 
+## CHANGELOG
+
+Do not hard-wrap lines in [CHANGELOG.md](CHANGELOG.md): keep each entry on a single line. The release page renders the extracted section literally, so manual line breaks show up as broken lines there.
+
 ## Query schema sync from tree-sitter-pascal
 
 The language query schemas (`languages/pascal/*.scm`: brackets, highlights, indents, injections, locals, outline, overrides, textobjects) are synced from the sibling [tree-sitter-pascal](https://github.com/ChemisTechlabs/tree-sitter-pascal) checkout, which is canonical for them. Sync direction is tree-sitter-pascal → this repo:
