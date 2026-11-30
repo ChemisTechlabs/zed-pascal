@@ -47,20 +47,22 @@ the CodeTools environment your installation needs under
 
 ## Supported dialects
 
-The grammar supports Pascal plus the Object Pascal (Delphi) and Free Pascal
-(including PasCocoa) dialects. Dialect-specific syntax is controlled by the
+The grammar supports Pascal plus the Object Pascal (Delphi), Free Pascal
+(including PasCocoa) and Unleashed Pascal dialects. Dialect-specific syntax is
+controlled by the
 feature flags at the top of the grammar's [`grammar.js`](https://github.com/ChemisTechlabs/tree-sitter-pascal/blob/main/grammar.js):
 
-| Flag          | Dialect | Enables                                                                            |
-| ------------- | ------- | ---------------------------------------------------------------------------------- |
-| `delphi`      | Delphi  | `dispinterface`, `dispid`, `delayed` external, `deprecated` on typerefs            |
-| `fpc`         | FPC     | `generic`/`specialize`, `+=`/`-=`/`*=`/`/=`, inline `var`, declaration hints        |
-| `templates`   | both    | Generic types and routines (`Foo<T>`, constraints, defaults)                       |
-| `lambda`      | Delphi  | Anonymous procedures & functions (`reference to`)                                  |
-| `rtti`        | Delphi  | Extended RTTI attributes, e.g. `[MyAttr(42)]`                                      |
-| `public_name` | FPC     | `public name '_FOO'` declaration hint                                              |
-| `objc`        | FPC     | PasCocoa: `objcclass`, `objcprotocol`, `objccategory`                              |
-| `use_pp`      | both    | `{$if}/{$else}/{$endif}` preprocessor wrapper                                      |
+| Flag          | Dialect   | Enables                                                                                                                                                                    |
+| ------------- | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `delphi`      | Delphi    | `dispinterface`, `dispid`, `delayed` external, `deprecated` on typerefs                                                                                                    |
+| `fpc`         | FPC       | `generic`/`specialize`, `+=`/`-=`/`*=`/`/=`, inline `var`, bracket declaration hints (`[public; alias:'x'; cdecl]`), ABI/calling-convention hints                          |
+| `templates`   | both      | Generic types and routines (`Foo<T>`, constraints, defaults)                                                                                                               |
+| `lambda`      | Delphi    | Anonymous procedures & functions (`reference to`)                                                                                                                          |
+| `rtti`        | Delphi    | Extended RTTI attributes, e.g. `[MyAttr(42)]`                                                                                                                              |
+| `public_name` | FPC       | `public name '_FOO'` declaration hint                                                                                                                                      |
+| `objc`        | FPC       | PasCocoa: `objcclass`, `objcprotocol`, `objccategory`                                                                                                                      |
+| `use_pp`      | both      | `{$if}/{$else}/{$endif}` preprocessor wrapper                                                                                                                              |
+| `unleashed`   | Unleashed | `{$mode unleashed}`: `match`, `lock`/`trylock`, `async`/`await`, `defer`, `leave`, `for parallel`, tuples, `embed`/`union` records, string interpolation, digit separators |
 
 ## Notes
 
