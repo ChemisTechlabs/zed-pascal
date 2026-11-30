@@ -7,14 +7,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-11-30
+
 ### Added
 
+- Unleashed Pascal dialect support (`{$mode unleashed}`): `match`,
+  `lock`/`trylock`, `async`/`await`, `defer`, `leave`, `for parallel`, tuples,
+  `embed`/`union` records, string interpolation, digit separators
 - `textobjects.scm`: select inside/around routines, anonymous methods,
   classes, records, interfaces and helpers; comment blocks
 - `injections.scm`: SQL highlighting inside string literals (needs a SQL
   extension), conservative matching so prose strings are left alone
 - `overrides.scm`: `string` and `comment` scopes, so the existing
   `not_in = ["string"]` auto-close rules in `config.toml` take effect
+- `test/unleashed.pas`: Unleashed Pascal dialect fixture synced from
+  tree-sitter-pascal (grammar-coverage only, not compiled by `just test`)
+
+### Changed
+
+- README dialects table now lists the `unleashed` feature flag
+  (`{$mode unleashed}`: `match`, `lock`/`trylock`, `async`/`await`, `defer`,
+  `leave`, `for parallel`, tuples, `embed`/`union` records, string
+  interpolation, digit separators) and syncs the `fpc` row wording with
+  tree-sitter-pascal
 
 ## [0.2.0] - 2026-11-18
 
