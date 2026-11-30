@@ -17,6 +17,7 @@ diagnostics).
 | library.lpr     | library module, exports (name; index gated off on Darwin)                                        |
 | sql-strings.pas | SQL string literals for injections.scm (+ negative case)                                         |
 | demo.lpr        | LSP project file tying the unit groups together                                                  |
+| unleashed.pas   | Unleashed Pascal dialect: match, async/await, tuples, string interpolation (+ grammar benchmark)  |
 | oop/            | declarations.pp + oop-demo.pas (all declaration forms, visibility, properties, helpers)          |
 | generics/       | generics_fpc.pp + generics-demo.pas (FPC generic/specialize, constraints, generic routines)      |
 | operators/      | operators.pp + operators-demo.pas (operator overloads)                                           |
@@ -39,8 +40,8 @@ just clean   # remove .build/
 `just build` compiles the standalone programs at the root, each unit via its
 consumer inside its group directory, and `demo.lpr` with
 `-Fuunits -Fuoop -Fuoperators -Fugenerics`. Grammar coverage for the
-`delphi/` files is validated in the upstream tree-sitter-pascal repository,
-not here.
+`delphi/` files and `unleashed.pas` (not FPC 3.2.2-compilable) is validated in
+the upstream tree-sitter-pascal repository, not here.
 
 ## Groups in detail
 
