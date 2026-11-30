@@ -1,14 +1,14 @@
 id = "pascal"
 name = "Pascal"
-version = "0.2.0"
+version = "0.3.0"
 schema_version = 1
 authors = ["Guilherme Caldas <gcaldas@chemis.tech>"]
-description = "Pascal language support."
+description = "Pascal language support (Free Pascal, Delphi, Unleashed)"
 repository = "https://github.com/ChemisTechlabs/zed-pascal"
 
 [grammars.pascal]
 repository = "https://github.com/ChemisTechlabs/tree-sitter-pascal"
-rev = "489e273895a452a79dc74749ed99793d20ee85c1"
+rev = "a25e6cd531a16a2a33a5b97b59068b25b24665a6"
 
 [language_servers.pascal]
 name = "pasls"
