@@ -45,10 +45,25 @@ the CodeTools environment your installation needs under
 - `FPCTARGET` — target operating system (e.g. `linux`, `darwin`, `win32`).
 - `FPCTARGETCPU` — target CPU (e.g. `x86_64`, `aarch64`).
 
+## Supported dialects
+
+The grammar supports Pascal plus the Object Pascal (Delphi) and Free Pascal
+(including PasCocoa) dialects. Dialect-specific syntax is controlled by the
+feature flags at the top of the grammar's [`grammar.js`](https://github.com/ChemisTechlabs/tree-sitter-pascal/blob/main/grammar.js):
+
+| Flag          | Dialect | Enables                                                                            |
+| ------------- | ------- | ---------------------------------------------------------------------------------- |
+| `delphi`      | Delphi  | `dispinterface`, `dispid`, `delayed` external, `deprecated` on typerefs            |
+| `fpc`         | FPC     | `generic`/`specialize`, `+=`/`-=`/`*=`/`/=`, inline `var`, declaration hints        |
+| `templates`   | both    | Generic types and routines (`Foo<T>`, constraints, defaults)                       |
+| `lambda`      | Delphi  | Anonymous procedures & functions (`reference to`)                                  |
+| `rtti`        | Delphi  | Extended RTTI attributes, e.g. `[MyAttr(42)]`                                      |
+| `public_name` | FPC     | `public name '_FOO'` declaration hint                                              |
+| `objc`        | FPC     | PasCocoa: `objcclass`, `objcprotocol`, `objccategory`                              |
+| `use_pp`      | both    | `{$if}/{$else}/{$endif}` preprocessor wrapper                                      |
+
 ## Notes
 
-- Dialects still being mapped. A list of supported Pascal dialects will be soon
-  available for documentation and roadmap purposes.
 - Tree Sitter available at [ChemisTechlabs/tree-sitter-pascal](https://github.com/ChemisTechlabs/tree-sitter-pascal)
 - `textobjects.scm` and `injections.scm` are adapted from
   [tree-sitter-delphi13](https://github.com/Alexl-git/tree-sitter-delphi13) (MIT License).
