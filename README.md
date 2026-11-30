@@ -2,6 +2,8 @@
 
 Pascal Language extension for [Zed](https://zed.dev)
 
+[![CI](https://github.com/ChemisTechlabs/zed-pascal/actions/workflows/ci.yml/badge.svg)](https://github.com/ChemisTechlabs/zed-pascal/actions/workflows/ci.yml)
+
 | Feature                | Status                                                                     |
 | ---------------------- | -------------------------------------------------------------------------- |
 | Grammar (highlighting) | [tree-sitter-pascal](https://github.com/ChemisTechlabs/tree-sitter-pascal) |
