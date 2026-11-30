@@ -33,7 +33,9 @@ jobs:
         run: |
           VERSION=$(grep '^version' extension.toml | head -1 | sed 's/.*"\(.*\)".*/\1/')
           TAG="v${VERSION}"
+          version="${TAG#v}"
+          awk -v v="$version" 'BEGIN{p="^## \\[" v "\\]"} $0 ~ p {f=1} /^## \[/ && $0 !~ p {f=0} f' CHANGELOG.md > release-notes.md
           gh release create "$TAG" \
             --title "$TAG" \
-            --notes "Pascal extension release." \
+            --notes-file release-notes.md \
             target/wasm32-wasip2/release/pascal.wasm
